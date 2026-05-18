@@ -1,0 +1,42 @@
+export const siteConfig = {
+  name: 'hrithik-wadile',
+  url: 'https://hrithikwadile.dev',
+  description: 'Portfolio of Hrithik Wadile, MSc Data Science & AI student with expertise in full-stack development and AI systems.',
+  keywords: [
+    'Hrithik Wadile',
+    'hrithik wadile',
+    'hrithik.dev',
+    'Hrithik Wadile Portfolio',
+    'Data Science Developer',
+    'Full Stack Developer',
+    'AI Engineer',
+    'Machine Learning Engineer',
+    'Next.js Developer',
+    'React Developer',
+    'Python Developer',
+    'Hrithik Wadile Projects',
+    'Hrithik Wadile Skills',
+    'Hrithik Wadile Experience',
+    'Hrithik Wadile Education',
+    'Hrithik Wadile Contact',
+    'Hrithik Wadile Resume',
+  ],
+  links: {
+    shadcn: 'https://ui.shadcn.com/',
+    telegram: 'https://t.me/hrithikwadile',
+    twitter: 'https://x.com/hrithikwadile',
+    github: 'https://github.com/HrithikWadile',
+    githubProfile: 'https://github.com/HrithikWadile',
+    linkedin: 'https://www.linkedin.com/in/hrithik-wadile-49541a212/',
+    resume: 'https://drive.google.com/file/d/1zGPBr4-Ajqyo1mpFhLuaZwm7x53rqV8A/view',
+    email: 'mailto:hrithikwadile@gmail.com',
+    githubUsername: 'HrithikWadile',
+  },
+};
+
+export type SiteConfig = typeof siteConfig;
+
+export const META_THEME_COLORS = {
+  light: '#ffffff',
+  dark: '#09090b',
+};
