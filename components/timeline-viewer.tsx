@@ -1,4 +1,5 @@
 import { TimelineViewerData } from '@/types/TimelineViewer.types';
+import Link from 'next/link';
 
 const TimelineViewer = ({ data }: { data: TimelineViewerData[] }) => {
   return (
@@ -34,6 +35,31 @@ const TimelineViewer = ({ data }: { data: TimelineViewerData[] }) => {
             <p className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">
               {item.description}
             </p>
+
+            {item.credentialLink && (
+              <Link
+                href={item.credentialLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-800 transition-colors"
+              >
+                View Credential
+                <svg
+                  className="w-4 h-4 ms-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+              </Link>
+            )}
           </li>
         );
       })}

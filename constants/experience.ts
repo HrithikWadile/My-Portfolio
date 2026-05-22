@@ -2,8 +2,8 @@ import { TimelineViewerData } from '@/types/TimelineViewer.types';
 
 export const experiences: TimelineViewerData[] = [
   {
-    title: 'Co-Founder & Developer · PausePay',
-    date: 'Dec 2025 - Present',
+    title: 'Founding Developer | PausePay (Startup Project)',
+    date: 'Dec 2025 - Apr 2026',
     description: `Building end-to-end expense tracking platform for the fintech space. Designed UPI-based transaction system with QR integration and spending insights. Developed scalable mobile architecture using React Native and Expo. Improved user expense tracking efficiency by 40%.`,
     latest: true,
   },

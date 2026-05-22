@@ -3,5 +3,6 @@ export type TimelineViewerData = {
   date: string;
   description: string;
   latest?: boolean;
+  credentialLink?: string;
 };
  

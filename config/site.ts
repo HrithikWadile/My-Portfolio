@@ -28,7 +28,7 @@ export const siteConfig = {
     github: 'https://github.com/HrithikWadile',
     githubProfile: 'https://github.com/HrithikWadile',
     linkedin: 'https://www.linkedin.com/in/hrithik-wadile-49541a212/',
-    resume: 'https://drive.google.com/file/d/1zGPBr4-Ajqyo1mpFhLuaZwm7x53rqV8A/view',
+    resume: 'https://docs.google.com/document/d/1wRFYrIluaU0rQPW_mJjYRZXFib4eqoYd/edit?usp=drive_link&ouid=107267228092818864381&rtpof=true&sd=true',
     email: 'mailto:hrithikwadile@gmail.com',
     githubUsername: 'HrithikWadile',
   },

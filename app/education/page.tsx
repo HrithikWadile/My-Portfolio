@@ -33,9 +33,9 @@ const EducationPage = () => {
 
       <Pager
         prevHref="/experience"
-        nextHref="/contact"
+        nextHref="/certifications"
         prevTitle="Experience"
-        nextTitle="Contact"
+        nextTitle="Certifications"
       />
     </>
   );
