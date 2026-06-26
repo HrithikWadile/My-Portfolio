@@ -1,5 +1,53 @@
 export const projects = [
   {
+    title: "MCP-Gateway | Stripe for AI Agents",
+    slug: "mcp-gateway",
+    tagline:
+      "A payment layer that lets AI agents buy specialized MCP tools on-demand and lets developers monetize their tools — built at a Berlin hackathon on the x402 protocol over Algorand.",
+    overview:
+      "MCP-Gateway is an open-source payment infrastructure for the agentic web. Built at a Berlin hackathon, it acts as a 'Stripe for AI agents' — agents can discover, purchase, and use paid MCP tools entirely autonomously, while server developers earn revenue without building a SaaS. Payments settle on Algorand (4-second finality, sub-cent fees) as USDC ASA transfers through the GoPlausible facilitator. The system ships a Python SDK (mcpay), a multi-tenant MCP proxy gateway, a marketplace registry with semantic search, two reference servers, and a full Claude agent demo.",
+    features: [
+      "mcpay Python SDK — agent-side auto-payment client + server-side enable_paid_mcp() decorator",
+      "Multi-tenant gateway proxy that paywalls any upstream MCP server with hot-reload and per-author payouts",
+      "Marketplace registry UI with semantic search across registered gateways",
+      "x402-avm protocol over Algorand for 4-second settlement and sub-cent fees",
+      "Budget caps, multi-gateway routing, and semantic prefilter on the agent side",
+      "Layer 3 cryptographic wallet attestation via Algorand Ed25519 — manifest tampering is mathematically detectable",
+      "Phase 2 direct x402 payment enforcement with SQLite-backed replay protection",
+      "Per-IP rate limiting (120 req/IP/min), IP allowlist, and rotating SHA-256 bearer-token auth",
+      "Live payment dashboard and marketplace UI out of the box",
+    ],
+    techStack: [
+      "Python",
+      "FastMCP",
+      "Algorand",
+      "USDC / ASA",
+      "x402 Protocol",
+      "SQLite",
+      "Claude API",
+      "Hackathon Berlin 2026",
+    ],
+    challenges: [
+      "Designing a trustless payment flow where agents autonomously approve and settle on-chain transactions",
+      "Preventing replay attacks across gateway restarts with an LRU in-memory and SQLite persistence layer",
+      "Implementing Layer 3 Ed25519 attestation so cold payout keys never touch the server at runtime",
+      "Building multi-gateway tool routing so a single SDK call transparently fans out to the right gateway",
+      "Keeping end-to-end latency acceptable with 4-second Algorand finality in a synchronous MCP flow",
+    ],
+    learnings: [
+      "Deep understanding of the x402 payment protocol and on-chain USDC ASA mechanics",
+      "Practical experience designing agent-economy primitives — pricing manifests, budget caps, and payout routing",
+      "Algorand SDK integration, Ed25519 key delegation chains, and replay-protection strategies",
+      "Building hot-reload multi-tenant proxy infrastructure with Python and FastMCP",
+      "Coordinating a five-person team under hackathon time pressure to ship an end-to-end working demo",
+    ],
+    feedback: false,
+    links: {
+      live: "https://marketplace-web-production-93be.up.railway.app/",
+      github: "https://github.com/Yash-Annapure/MCP-Marketplace/tree/main",
+    },
+  },
+  {
     title: "TenderFlow | AI Tender Automation Agent",
     slug: "tenderflow",
     tagline:
@@ -41,6 +89,53 @@ export const projects = [
     links: {
       live: "https://github.com/Yash-Annapure/TenderFlow",
       github: "https://github.com/Yash-Annapure/TenderFlow",
+    },
+  },
+  {
+    title: "Distributed Job Market Analytics Platform",
+    slug: "job-market-analytics",
+    tagline:
+      "A full big-data pipeline that crawls German job portals, stores data in a distributed HDFS cluster, processes it with Apache Spark, and surfaces hiring insights through SQL analytics.",
+    overview:
+      "This data engineering project builds a distributed platform for collecting and analyzing job market data at scale. A Python crawler scrapes job postings from multiple German portals, cleans the data, and loads it into a Hadoop HDFS cluster orchestrated with Docker Swarm across multiple physical nodes connected via Tailscale VPN. Apache Spark processes the dataset and feeds results into MySQL for business intelligence queries. The system was fault-tolerance tested by increasing HDFS replication to 4 and verifying data availability after taking a worker node offline.",
+    features: [
+      "Distributed HDFS cluster with Docker Swarm across multi-node Tailscale-networked machines",
+      "Python crawler collecting job postings (title, company, location, salary, description) from multiple German portals",
+      "Apache Spark cluster (master + workers) for large-scale data processing",
+      "YARN for cluster resource management",
+      "MySQL database for analytics-ready storage",
+      "Jupyter Notebook interface for interactive Spark jobs",
+      "Fault-tolerance test: HDFS replication factor 4, data verified accessible after node shutdown",
+      "SQL business intelligence queries across 7 analytical dimensions",
+    ],
+    techStack: [
+      "Python",
+      "Apache Spark",
+      "Hadoop HDFS",
+      "YARN",
+      "Docker Swarm",
+      "Tailscale VPN",
+      "MySQL",
+      "Jupyter Notebook",
+    ],
+    challenges: [
+      "Networking multiple physical nodes securely across different machines using Tailscale VPN",
+      "Configuring Docker Swarm to orchestrate Hadoop NameNode, DataNodes, and Spark workers reliably",
+      "Tuning HDFS replication and verifying true fault tolerance under live node failure",
+      "Cleaning and normalising heterogeneous job posting data scraped from multiple portal formats",
+      "Optimising Spark job execution on a resource-constrained local cluster",
+    ],
+    learnings: [
+      "Hands-on experience designing and deploying a multi-node Hadoop HDFS + Spark cluster from scratch",
+      "Practical understanding of Docker Swarm service orchestration and overlay networking",
+      "Deeper insight into HDFS block replication, NameNode metadata, and fault recovery",
+      "Experience with the full ETL cycle — crawling, cleaning, distributed storage, processing, and SQL analytics",
+      "Appreciation of the operational challenges that motivated managed cloud data platforms",
+    ],
+    feedback: true,
+    links: {
+      live: "https://drive.google.com/file/d/1XYoXfSzPw1az87er88k4vC15ZACA6orb/view?usp=sharing",
+      github: "https://github.com/HrithikWadile/Data-crawler/tree/main",
     },
   },
   {

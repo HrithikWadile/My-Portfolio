@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils';
 import { SiteHeader } from '@/components/site-header';
 import { SideNav } from '@/components/side-nav';
 import { SiteFooter } from '@/components/site-footer';
+import { ParticleBackground } from '@/components/particle-background';
 import { docsConfig } from '@/config/docs';
 
 import { setViewsServerAction } from './actions/getAndSetViewsServerAction';
@@ -106,8 +107,10 @@ export default async function RootLayout({ children }: RootLayoutProps) {
             enableColorScheme
           >
             <LenisProvider>
-              <div vaul-drawer-wrapper="">
-                <div className="relative flex flex-col min-h-svh bg-background">
+              {/* Canvas particle wave — rendered at z-index 0, behind all content */}
+              <ParticleBackground />
+              <div vaul-drawer-wrapper="" style={{ position: 'relative', zIndex: 1 }}>
+                <div className="relative flex flex-col min-h-svh">
                   <div
                     data-wrapper=""
                     className="flex flex-col flex-1 border-grid"
