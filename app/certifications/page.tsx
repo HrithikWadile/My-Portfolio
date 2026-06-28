@@ -6,16 +6,22 @@ import {
 import Pager from '@/components/pager';
 import TimelineViewer from '@/components/timeline-viewer';
 import { certifications } from '@/constants/certifications';
+import { AnimateIn } from '@/components/animate-in';
+import { RevealText } from '@/components/reveal-text';
 
 const CertificationsPage = () => {
   return (
     <>
       <PageHeader className="mb-10">
-        <PageHeaderHeading>Certifications</PageHeaderHeading>
-        <PageHeaderDescription>
-          Professional certifications validating my expertise in specialized
-          domains and technical competencies.
-        </PageHeaderDescription>
+        <PageHeaderHeading>
+          <RevealText as="span" text="Certifications" stagger={70} />
+        </PageHeaderHeading>
+        <AnimateIn variant="blur-in" delay={300}>
+          <PageHeaderDescription>
+            Professional certifications validating my expertise in specialized
+            domains and technical competencies.
+          </PageHeaderDescription>
+        </AnimateIn>
       </PageHeader>
 
       <TimelineViewer data={certifications} />

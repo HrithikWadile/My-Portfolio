@@ -11,6 +11,8 @@ import LoveButtonComponent from "./LoveButtonComponent";
 import { getGitHubStatsServerAction } from "../actions/getGitHubStatsServerAction";
 import GitHubGraphs from "./GitHubGraphs";
 import Pager from "@/components/pager";
+import { AnimateIn } from "@/components/animate-in";
+import { RevealText } from "@/components/reveal-text";
 
 const StatCard = ({
   title,
@@ -72,10 +74,14 @@ const Stats = async () => {
     <>
       {/* About this portfolio */}
       <PageHeader>
-        <PageHeaderHeading>About this portfolio</PageHeaderHeading>
-        <PageHeaderDescription>
-          Insights and metrics about this portfolio website
-        </PageHeaderDescription>
+        <PageHeaderHeading>
+          <RevealText as="span" text="About this portfolio" stagger={60} />
+        </PageHeaderHeading>
+        <AnimateIn variant="fade-up" delay={300}>
+          <PageHeaderDescription>
+            Insights and metrics about this portfolio website
+          </PageHeaderDescription>
+        </AnimateIn>
       </PageHeader>
 
       <div className="grid grid-cols-1 gap-6 mt-8 md:grid-cols-2">
@@ -166,10 +172,14 @@ const Stats = async () => {
 
       {/* About GitHub Stats */}
       <PageHeader className="mt-8 mb-4">
-        <PageHeaderHeading>GitHub Stats</PageHeaderHeading>
-        <PageHeaderDescription>
-          Insights and metrics about my GitHub profile
-        </PageHeaderDescription>
+        <PageHeaderHeading>
+          <RevealText as="span" text="GitHub Stats" stagger={60} />
+        </PageHeaderHeading>
+        <AnimateIn variant="fade-up" delay={250}>
+          <PageHeaderDescription>
+            Insights and metrics about my GitHub profile
+          </PageHeaderDescription>
+        </AnimateIn>
       </PageHeader>
 
       {/* GitHub Graphs */}
@@ -180,12 +190,13 @@ const Stats = async () => {
       <div className="mb-8">
         <div className="grid grid-cols-1 gap-4 card-container md:grid-cols-3">
           {githubStatCards.map((card, index) => (
-            <StatCard
-              key={index}
-              title={card.title}
-              value={card.value || "Limit Reached"}
-              className={card.className}
-            />
+            <AnimateIn key={index} variant="scale-in" delay={index * 70} className="h-full">
+              <StatCard
+                title={card.title}
+                value={card.value || "Limit Reached"}
+                className={card.className}
+              />
+            </AnimateIn>
           ))}
         </div>
       </div>

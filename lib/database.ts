@@ -16,7 +16,10 @@ const connectToDatabase = async () => {
   try {
     await mongoose.connect(MONGODB_URI, {
       dbName: "portfolio",
-      bufferCommands: false,
+      // Keep buffering on: concurrent callers that hit the "connecting"
+      // (readyState 2) early-return must queue queries until the
+      // connection completes rather than throwing.
+      bufferCommands: true,
       serverSelectionTimeoutMS: 5000,
       connectTimeoutMS: 5000,
     });
