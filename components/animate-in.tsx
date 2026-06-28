@@ -3,13 +3,27 @@
 import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
+type Variant = 'fade-up' | 'blur-in' | 'scale-in';
+
 interface AnimateInProps {
   children: React.ReactNode;
   delay?: number;
   className?: string;
+  variant?: Variant;
 }
 
-export function AnimateIn({ children, delay = 0, className }: AnimateInProps) {
+const variantClass: Record<Variant, string> = {
+  'fade-up': 'animate-fade-up',
+  'blur-in': 'animate-blur-in',
+  'scale-in': 'animate-scale-in',
+};
+
+export function AnimateIn({
+  children,
+  delay = 0,
+  className,
+  variant = 'fade-up',
+}: AnimateInProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -21,7 +35,7 @@ export function AnimateIn({ children, delay = 0, className }: AnimateInProps) {
         if (entry.isIntersecting) {
           el.style.animationDelay = `${delay}ms`;
           el.classList.remove('opacity-0');
-          el.classList.add('animate-fade-up');
+          el.classList.add(variantClass[variant]);
           observer.disconnect();
         }
       },
@@ -30,7 +44,7 @@ export function AnimateIn({ children, delay = 0, className }: AnimateInProps) {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [delay]);
+  }, [delay, variant]);
 
   return (
     <div ref={ref} className={cn('opacity-0', className)}>
