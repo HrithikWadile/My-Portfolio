@@ -1,7 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import LiquidEther from '@/components/LiquidEther';
+import dynamic from 'next/dynamic';
+
+// three.js (~150KB gz) stays out of the initial bundle; the fluid
+// fades in a moment after first paint.
+const LiquidEther = dynamic(() => import('@/components/LiquidEther'), {
+  ssr: false,
+});
 
 /**
  * Site-wide LiquidEther fluid simulation background.
@@ -24,7 +30,7 @@ export function LiquidEtherBackground() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-0 opacity-60"
+      className="pointer-events-none fixed inset-0 z-0 opacity-40 transition-opacity duration-1000 dark:opacity-60"
     >
       <LiquidEther
         colors={['#5227FF', '#FF9FFC', '#B497CF']}

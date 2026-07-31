@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils';
 import { SiteHeader } from '@/components/site-header';
 import { SideNav } from '@/components/side-nav';
 import { SiteFooter } from '@/components/site-footer';
+import { FooterCta } from '@/components/footer-cta';
 import { LiquidEtherBackground } from '@/components/liquid-ether-background';
 import { CursorFollower } from '@/components/cursor-follower';
 import { ScrollProgress } from '@/components/scroll-progress';
@@ -141,6 +142,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
                         </div>
                       </div>
                     </main>
+                    <FooterCta />
                     <SiteFooter />
                   </div>
                 </div>

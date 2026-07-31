@@ -333,6 +333,23 @@
   animation: mask-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* When RevealText is combined with .gradient-text, the animated word
+   spans become their own compositing layers and the parent's
+   background-clip:text never paints into them (invisible text).
+   Fix: clip the gradient per-word. */
+.gradient-text .reveal-word {
+  background: linear-gradient(135deg, var(--primary) 0%, #a78bfa 50%, #60a5fa 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.gradient-text .reveal-word.is-visible {
+  animation:
+    mask-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    gradient-x 6s ease infinite;
+}
+
 /* ── Magnetic button ─────────────────────────────────────────────── */
 .magnetic {
   display: inline-block;

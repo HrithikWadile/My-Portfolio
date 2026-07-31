@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { siteConfig } from '@/config/site';
 import { ArrowDown, ExternalLink, Mail } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { AnimateIn } from '@/components/animate-in';
 import { Ticker } from '@/components/ticker';
 import { RevealText } from '@/components/reveal-text';
@@ -28,6 +29,7 @@ const tickerItems = [
 const IntroductionPage = async () => {
   return (
     <>
+      <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[1fr_auto]">
       <PageHeader>
         {/* Big display name with mask reveal + Fable-style gradient blocks */}
         <h1 className="flex flex-wrap items-center gap-x-4 gap-y-1 text-4xl font-bold leading-[1.05] tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
@@ -94,6 +96,21 @@ const IntroductionPage = async () => {
           </PageActions>
         </AnimateIn>
       </PageHeader>
+
+      {/* Profile photo with gradient ring */}
+      <AnimateIn variant="scale-in" delay={600} className="justify-self-center md:justify-self-end">
+        <div className="animate-float-y rounded-2xl bg-gradient-to-br from-primary via-violet-400 to-blue-400 p-[3px] shadow-lg shadow-primary/20">
+          <Image
+            src="/profile.png"
+            alt="Hrithik Wadile"
+            width={640}
+            height={640}
+            priority
+            className="block w-44 rounded-[calc(1rem-2px)] object-cover sm:w-52 md:w-60 lg:w-64"
+          />
+        </div>
+      </AnimateIn>
+      </div>
 
       <AnimateIn variant="fade-up" delay={1100}>
         <Ticker items={tickerItems} />
