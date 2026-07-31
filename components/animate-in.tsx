@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
-type Variant = 'fade-up' | 'blur-in' | 'scale-in';
+type Variant = 'fade-up' | 'blur-in' | 'scale-in' | 'fade-in';
 
 interface AnimateInProps {
   children: React.ReactNode;
@@ -16,6 +16,7 @@ const variantClass: Record<Variant, string> = {
   'fade-up': 'animate-fade-up',
   'blur-in': 'animate-blur-in',
   'scale-in': 'animate-scale-in',
+  'fade-in': 'animate-fade-in',
 };
 
 export function AnimateIn({

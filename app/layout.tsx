@@ -15,7 +15,9 @@ import { cn } from '@/lib/utils';
 import { SiteHeader } from '@/components/site-header';
 import { SideNav } from '@/components/side-nav';
 import { SiteFooter } from '@/components/site-footer';
-import { ParticleBackground } from '@/components/particle-background';
+import { LiquidEtherBackground } from '@/components/liquid-ether-background';
+import { CursorFollower } from '@/components/cursor-follower';
+import { ScrollProgress } from '@/components/scroll-progress';
 import { docsConfig } from '@/config/docs';
 
 import { setViewsServerAction } from './actions/getAndSetViewsServerAction';
@@ -107,8 +109,17 @@ export default async function RootLayout({ children }: RootLayoutProps) {
             enableColorScheme
           >
             <LenisProvider>
-              {/* Canvas particle wave — rendered at z-index 0, behind all content */}
-              <ParticleBackground />
+              {/* LiquidEther fluid simulation — fixed at z-index 0, behind all content */}
+              <LiquidEtherBackground />
+              <ScrollProgress />
+              <CursorFollower />
+              {/* Vertical side label, Fable-style */}
+              <span
+                aria-hidden
+                className="pointer-events-none fixed right-3 top-1/2 z-40 hidden -translate-y-1/2 rotate-180 text-[10px] font-medium uppercase tracking-[0.3em] text-muted-foreground/50 [writing-mode:vertical-rl] xl:block"
+              >
+                AI Engineer × Full-Stack — Mannheim ©2026
+              </span>
               <div vaul-drawer-wrapper="" style={{ position: 'relative', zIndex: 1 }}>
                 <div className="relative flex flex-col min-h-svh">
                   <div

@@ -6,7 +6,7 @@ import {
 import Pager from '@/components/pager';
 import { Button } from '@/components/ui/button';
 import { siteConfig } from '@/config/site';
-import { ExternalLink, Mail } from 'lucide-react';
+import { ArrowDown, ExternalLink, Mail } from 'lucide-react';
 import Link from 'next/link';
 import { AnimateIn } from '@/components/animate-in';
 import { Ticker } from '@/components/ticker';
@@ -29,13 +29,31 @@ const IntroductionPage = async () => {
   return (
     <>
       <PageHeader>
-        {/* Big display name with word-by-word mask reveal */}
-        <RevealText
-          as="h1"
-          text="Hrithik Wadile"
-          stagger={90}
-          className="gradient-text text-4xl font-bold leading-[1.05] tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl"
-        />
+        {/* Big display name with mask reveal + Fable-style gradient blocks */}
+        <h1 className="flex flex-wrap items-center gap-x-4 gap-y-1 text-4xl font-bold leading-[1.05] tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
+          <RevealText
+            as="span"
+            text="Hrithik"
+            stagger={90}
+            className="gradient-text"
+          />
+          <AnimateIn variant="scale-in" delay={220}>
+            <span className="gradient-block animate-float-y block size-7 sm:size-9 md:size-11 lg:size-12" />
+          </AnimateIn>
+          <RevealText
+            as="span"
+            text="Wadile"
+            delay={280}
+            stagger={90}
+            className="gradient-text"
+          />
+          <AnimateIn variant="scale-in" delay={480}>
+            <span
+              className="gradient-block gradient-block-cool animate-float-y block size-7 sm:size-9 md:size-11 lg:size-12"
+              style={{ animationDelay: '1.6s' }}
+            />
+          </AnimateIn>
+        </h1>
 
         <RevealText
           as="h2"
@@ -79,6 +97,13 @@ const IntroductionPage = async () => {
 
       <AnimateIn variant="fade-up" delay={1100}>
         <Ticker items={tickerItems} />
+      </AnimateIn>
+
+      <AnimateIn variant="fade-in" delay={1400}>
+        <div className="mt-8 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
+          Scroll to explore
+          <ArrowDown className="size-3.5 animate-scroll-hint" />
+        </div>
       </AnimateIn>
 
       <Pager

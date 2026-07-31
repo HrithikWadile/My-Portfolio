@@ -23,9 +23,9 @@ export function MainNav() {
         <Link
           href="/"
           className={cn(
-            "transition-colors hover:text-foreground",
+            "link-underline transition-colors hover:text-foreground",
             pathname === "/"
-              ? "font-medium text-foreground"
+              ? "is-active font-medium text-foreground"
               : "text-muted-foreground"
           )}
         >
@@ -35,7 +35,7 @@ export function MainNav() {
         <Link
           target="_blank"
           href="https://www.linkedin.com/in/hrithik-wadile-49541a212/"
-          className="group flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+          className="link-underline group flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
         >
           LinkedIn
           <ExternalLink className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -44,7 +44,7 @@ export function MainNav() {
         <Link
           href={siteConfig.links.resume}
           target="_blank"
-          className="group flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+          className="link-underline group flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
         >
           Resume
           <ExternalLink className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
