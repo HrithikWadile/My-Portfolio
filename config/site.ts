@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: 'hrithik-wadile',
   url: 'https://hrithikwadile.dev',
-  description: 'Portfolio of Hrithik Wadile, MSc Data Science & AI student with expertise in full-stack development and AI systems.',
+  description: 'Portfolio of Hrithik Wadile — AI Engineer building agent systems and full-stack products. MSc Data Science & AI student at SRH University with published deep learning research.',
   keywords: [
     'Hrithik Wadile',
     'hrithik wadile',

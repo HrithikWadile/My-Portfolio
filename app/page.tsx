@@ -59,7 +59,7 @@ const IntroductionPage = async () => {
 
         <RevealText
           as="h2"
-          text="AI Engineer • Full-Stack Developer • Data Science Enthusiast"
+          text="AI Engineer • Agent Systems • Full-Stack Products"
           delay={350}
           stagger={28}
           className="mt-3 text-xl font-bold leading-tight tracking-tighter text-muted-foreground sm:text-2xl md:text-3xl"
@@ -67,12 +67,12 @@ const IntroductionPage = async () => {
 
         <AnimateIn variant="blur-in" delay={700}>
           <PageHeaderDescription>
-            MS Data Science &amp; AI student at SRH University with hands-on
-            experience in building AI agents, full-stack applications, and
-            data-driven solutions. I specialize in developing intelligent
-            systems using modern frameworks and technologies. Currently based in
-            Mannheim, Germany, working as a Full-Stack Developer (Working
-            Student) at Control Engineering Systems.
+            I build AI agent systems — and the full-stack products around them.
+            From an agent payment gateway on the MCP protocol to RAG-powered
+            automation with LangGraph, I turn frontier AI into working
+            software. MS Data Science &amp; AI student at SRH University,
+            currently working as a Full-Stack Developer (Working Student) at
+            Control Engineering Systems in Mannheim, Germany.
           </PageHeaderDescription>
         </AnimateIn>
 
@@ -112,6 +112,40 @@ const IntroductionPage = async () => {
         </div>
       </AnimateIn>
       </div>
+
+      {/* Numbered highlights, Fable-style */}
+      <AnimateIn variant="fade-up" delay={1000}>
+        <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {[
+            {
+              n: '01',
+              title: 'Published Researcher',
+              detail: 'Multimodal CNN research in an international journal',
+            },
+            {
+              n: '02',
+              title: '2× Hackathon Builds',
+              detail: 'MCP-Gateway in Berlin · TenderFlow at Q-Hack Mannheim',
+            },
+            {
+              n: '03',
+              title: 'Production Deployments',
+              detail: 'CI/CD to Google Cloud Run, Vercel & Cloudflare edge',
+            },
+          ].map((item) => (
+            <div
+              key={item.n}
+              className="rounded-lg border border-border/40 bg-card/30 p-4 backdrop-blur-sm transition-colors hover:border-primary/30"
+            >
+              <span className="font-mono text-xs text-primary">{item.n}</span>
+              <div className="mt-1 text-sm font-semibold">{item.title}</div>
+              <div className="mt-0.5 text-xs font-light text-muted-foreground">
+                {item.detail}
+              </div>
+            </div>
+          ))}
+        </div>
+      </AnimateIn>
 
       <AnimateIn variant="fade-up" delay={1100}>
         <Ticker items={tickerItems} />

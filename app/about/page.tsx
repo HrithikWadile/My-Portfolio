@@ -13,7 +13,7 @@ const AboutMePage = () => {
         <PageHeader>
           <PageHeaderHeading>About Hrithik</PageHeaderHeading>
           <PageHeaderHeading className="mt-2 text-muted-foreground">
-            AI Engineer • Full-Stack Developer • Problem Solver
+            AI Engineer • Agent Systems • Full-Stack Products
           </PageHeaderHeading>
         </PageHeader>
       </AnimateIn>
@@ -32,9 +32,11 @@ const AboutMePage = () => {
         <PageHeaderDescription>
           With hands-on experience in full-stack development, AI agents, and
           data science, I specialize in designing and implementing intelligent
-          systems using modern frameworks and tools. Currently based in
-          Mannheim, Germany, I focus on combining theoretical knowledge with
-          practical applications to create impactful solutions.
+          systems using modern frameworks and tools. My research on multimodal
+          deep learning for bird species identification was published in an
+          international journal. Currently based in Mannheim, Germany, I focus
+          on combining theoretical knowledge with practical applications to
+          create impactful solutions.
         </PageHeaderDescription>
       </AnimateIn>
 
