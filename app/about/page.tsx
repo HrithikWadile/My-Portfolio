@@ -43,9 +43,10 @@ const AboutMePage = () => {
           Beyond technical work, I thrive in collaborative environments and
           enjoy mentoring others. I&apos;m passionate about contributing to
           open-source projects, learning from the global developer community,
-          and building products that make a real difference. I&apos;m actively
-          seeking Working Student opportunities to expand my expertise and
-          contribute to innovative projects.
+          and building products that make a real difference. Currently, I&apos;m
+          working as a Full-Stack Developer (Working Student) at Control
+          Engineering Systems in Mannheim, building responsive web applications
+          and contributing to application architecture.
         </PageHeaderDescription>
       </AnimateIn>
 

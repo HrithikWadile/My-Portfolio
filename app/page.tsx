@@ -22,7 +22,7 @@ const tickerItems = [
   'TypeScript',
   'Machine Learning',
   'Next.js',
-  'Open to Work',
+  'Full-Stack Developer @ Control Engineering Systems',
   'Mannheim · Germany',
 ];
 
@@ -71,7 +71,8 @@ const IntroductionPage = async () => {
             experience in building AI agents, full-stack applications, and
             data-driven solutions. I specialize in developing intelligent
             systems using modern frameworks and technologies. Currently based in
-            Mannheim, Germany, seeking Working Student opportunities.
+            Mannheim, Germany, working as a Full-Stack Developer (Working
+            Student) at Control Engineering Systems.
           </PageHeaderDescription>
         </AnimateIn>
 
